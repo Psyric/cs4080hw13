@@ -1,0 +1,20 @@
+fun vector(x, y) {
+  fun getX() { return x; }
+  fun getY() { return y; }
+  fun add(other) {
+    return vector(x + other("x", nil), y + other("y", nil));
+  }
+  fun dispatch(method, other) {
+    if (method == "x") return getX();
+    if (method == "y") return getY();
+    if (method == "add") return add(other);
+    return nil;
+  }
+  return dispatch;
+}
+
+var first = vector(1, 2);
+var second = vector(3, 4);
+var sum = first("add", second);
+print sum("x", nil);
+print sum("y", nil);
